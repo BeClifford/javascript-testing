@@ -4,6 +4,7 @@ import {
   reverseString,
   Calculator,
   caesarCipher,
+  analyzeArray,
 } from "./src/index.js";
 
 //First Testing: Checking if returned strings have initial Character capitalized
@@ -50,5 +51,16 @@ describe("caesar cipher", () => {
 
   it("should return result with special char", () => {
     expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+  });
+});
+
+it("should return the average, min, max, and length of an array of numbers", () => {
+  const result = analyzeArray([1, 2, 3, 4, 5]);
+
+  expect(result).toEqual({
+    average: 3,
+    min: 1,
+    max: 5,
+    length: 5,
   });
 });
