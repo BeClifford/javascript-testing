@@ -38,11 +38,14 @@ export function caesarCipher(str, s = 3) {
 
   for (let i = 0; i < str.length; i++) {
     let char = str[i];
-    let code = str.charCodeAt(char);
-
-    let shifted = String.fromCharCode(((code - 97 + s) % 26) + 97);
+    if (str.toUpperCase()) {
+      let ch = String.fromCharCode(((char.charCodeAt(0) + s - 65) % 26) + 65);
+      res += ch;
+    } else {
+      let ch = String.fromCharCode(((char.charCodeAt(0) + s - 97) % 26) + 97);
+      res += ch;
+    }
   }
 
+  return res;
 }
-
-caesarCipher("xyz");
