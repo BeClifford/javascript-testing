@@ -53,5 +53,22 @@ export function caesarCipher(str, s = 3) {
 
   return res;
 }
-// caesarCipher("a");
-console.log(caesarCipher("a"));
+
+export function analyzeArray(nums) {
+  const min = Math.min(...nums);
+  const max = Math.max(...nums);
+  const length = nums.length;
+  const sum = nums.reduce((total, current) => total + current, 0);
+  const average = sum / length;
+
+  const object = {
+    average,
+    min,
+    max,
+    length,
+  };
+
+  return object;
+}
+
+console.log(analyzeArray([1, 2, 3, 4, 5, 6]));
