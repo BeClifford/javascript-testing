@@ -38,14 +38,20 @@ export function caesarCipher(str, s = 3) {
 
   for (let i = 0; i < str.length; i++) {
     let char = str[i];
-    if (str.toUpperCase()) {
-      let ch = String.fromCharCode(((char.charCodeAt(0) + s - 65) % 26) + 65);
+    let code = char.charCodeAt(0);
+
+    if (code >= 65 && code <= 90) {
+      let ch = String.fromCharCode(((code + s - 65) % 26) + 65);
+      res += ch;
+    } else if (code >= 97 && code <= 122) {
+      let ch = String.fromCharCode(((code + s - 97) % 26) + 97);
       res += ch;
     } else {
-      let ch = String.fromCharCode(((char.charCodeAt(0) + s - 97) % 26) + 97);
-      res += ch;
+      res += char;
     }
   }
 
   return res;
 }
+// caesarCipher("a");
+console.log(caesarCipher("a"));
