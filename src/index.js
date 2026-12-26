@@ -72,14 +72,3 @@ export function analyzeArray(nums) {
 }
 
 console.log(analyzeArray([1, 2, 3, 4, 5, 6]));
-
-
-async function fetchBibleVerse () {
-  try {
-    const response = await fetch("https://bible-api.com/BOOK+CHAPTER:VERSE")
-    const data = await response.json
-    console.log(data)
-
-  }
-
-}
